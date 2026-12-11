@@ -1,5 +1,5 @@
 # Lab 02 My Answers
-**Student Name:** YOUR NAME HERE
+**Student Name:** Paul Chronister
 
 ---
 
@@ -43,88 +43,88 @@ Step 3 — Identify each field:
 **1. `MOVZ X0, #5`**
 
 Hex encoding (from disassembly log): `0x`
-
+d28000a0
 Binary (32-bit):
 ```
-_    _    _    _    _    _    _    _
-____ ____ ____ ____ ____ ____ ____ ____
+_d    _2    _8    _0    _0    _0    a_    _0
+_1101__0010 1000 0000 0000 __0000 __1010 0000
 ```
 
 | 31 | 30-29 | 28-23  | 22-21 | 20-5  | 4-0 |
 |----|-------|--------|-------|-------|-----|
 | sf | 10    | 100101 | hw    | imm16 | Rd  |
-|    |       |        |       |       |     |
+|  1  |   10 | 100101 |  00  |  0000000000000101     | 00000    |
 
-- `sf` =
-- `hw` =
-- `imm16` =
-- `Rd` =
+- `sf` =1
+- `hw` =00
+- `imm16` =0000000000000101 = 5
+- `Rd` = 0 = x0
 
 ---
 
 **2. `ADD X4, X4, X0`**
 
 Hex encoding (from disassembly log): `0x`
-
+8b000084
 Binary (32-bit):
 ```
-_    _    _    _    _    _    _    _
-____ ____ ____ ____ ____ ____ ____ ____
+8    b    0    0    0    0    8    4
+1000 1011 0000 0000 0000 _0000_1000 _0100___
 ```
 
 | 31 | 30 | 29 | 28-24 | 23-22 | 21 | 20-16 | 15-10 | 9-5 | 4-0 |
 |----|----|----|-------|-------|---|-------|-------|-----|-----|
 | sf | op | S  | 01011 | shift | 0  | Rm    | imm6  | Rn  | Rd  |
-|    |    |    |       |       |   |       |       |     |     |
+|  1  | 0   |0  | 01011 | 00000000000000      | 0  |     0000  |  00000     | 1000    |  0100   |
 
-- `Rm` (binary) =
-- `Rn` (binary) =
-- `Rd` (binary) =
+- `Rm` (binary) =0000
+- `Rn` (binary) =1000
+- `Rd` (binary) =0100
 
 ---
 
 **3. `SUBS X0, X0, X1`**
 
 Hex encoding (from disassembly log): `0x`
-
+eb010000
 Binary (32-bit):
 ```
-_    _    _    _    _    _    _    _
-____ ____ ____ ____ ____ ____ ____ ____
+e    b    0    1    0    0    0    0
+1110_ 1011_ 0000 0001 0000 0000 0000 0000
 ```
 
 | 31 | 30 | 29 | 28-24 | 23-22 | 21 | 20-16 | 15-10 | 9-5 | 4-0 |
 |----|----|----|-------|-------|---|-------|-------|-----|-----|
 | sf | op | S  | 01011 | shift | 0  | Rm    | imm6  | Rn  | Rd  |
-|    |    |    |       |       |   |       |       |     |     |
+|  1  | 1 |  1  |  0101     | 10     | 0  |  0000     |  01000     |   00000  |   0000  |
 
 Compare the `op` and `S` bits to `ADD` above:
 - How does the encoding differ to signal that condition flags should be updated?
-
+both the op and s are 1 instead of 0
 ---
 
 **4. `B.NE sum_loop`**
 
 Hex encoding (from disassembly log): `0x`
-
+54ffffa1
 Binary (32-bit):
 ```
-_    _    _    _    _    _    _    _
-____ ____ ____ ____ ____ ____ ____ ____
+5    4    f    f    f    f    a    1
+0101_ 0100 1111 1111 1111 1111 1010 0001
 ```
 
 | 31-24    | 23-5  | 4 | 3-0  |
 |----------|-------|---|------|
 | 01010100 | imm19 | 0 | cond |
-|          |       |   |      |
+| 01010100 | 1111 1111 1111 1111 101  |  0 |  0001    |
 
-- `imm19` (binary) =
-- `imm19` as a two's complement integer =
-- Byte offset (imm19 × 4) =
-- `B.NE` address (from disassembly) =
-- `sum_loop` address (from disassembly) =
+- `imm19` (binary) =1111 1111 1111 1111 101 
+- `imm19` as a two's complement integer =0111 1111 1111 1111 111 
+- Byte offset (imm19 × 4) =13
+- `B.NE` address (from disassembly) = 1c
+- `sum_loop` address (from disassembly) = 3
 - Do they match?
-
+no?
 ---
 
 ## Section 4.1 — Logical Immediate Values
